@@ -735,14 +735,18 @@ const matches = [
   { team:"HRC B", date:"2026-10-21", ha:"Home", opponent:"Cheshunt A", players:["Anuj Patel","Sunil Trakru","Abdul Olagboyega"] },
   { team:"HRC B", date:"2026-10-30", ha:"Away", opponent:"Ellenborough A", players:["Gideon Alao","Mustafa Kipergil","Rai Liiv"] },
   { team:"HRC B", date:"2026-12-02", ha:"Away", opponent:"Kidston", players:["Anuj Patel","Rai Liiv","Abdul Olagboyega"] },
-  { team:"HRC B", date:"2026-12-09", ha:"Home", opponent:"Water Lane B", players:["Anuj Patel","Gideon Alao","Mustafa Kipergil"] },
-  { team:"HRC B", date:"2027-01-13", ha:"Home", opponent:"Water Lane A" },
-  { team:"HRC B", date:"2027-01-18", ha:"Away", opponent:"Grundy Park A" },
-  { team:"HRC B", date:"2027-01-27", ha:"Home", opponent:"HRC A" },
-  { team:"HRC B", date:"2027-02-09", ha:"Away", opponent:"Cheshunt A" },
-  { team:"HRC B", date:"2027-02-17", ha:"Home", opponent:"Ellenborough A" },
-  { team:"HRC B", date:"2027-03-17", ha:"Home", opponent:"Kidston" },
-  { team:"HRC B", date:"2027-04-14", ha:"Away", opponent:"Water Lane B" },
+  // Sunil Trakru came in for Anuj Patel, away — per the sheet's own note.
+  { team:"HRC B", date:"2026-12-09", ha:"Home", opponent:"Water Lane B", players:["Gideon Alao","Mustafa Kipergil","Sunil Trakru"] },
+  // Second half — from the club's Second Half 2026/27 schedule, 8 Dec 2026. The
+  // sheet's own per-player totals reconcile with these seven line-ups, and its
+  // dates agree with the league's to the day.
+  { team:"HRC B", date:"2027-01-13", ha:"Home", opponent:"Water Lane A", players:["Anuj Patel","Gideon Alao","Mustafa Kipergil"] },
+  { team:"HRC B", date:"2027-01-18", ha:"Away", opponent:"Grundy Park A", players:["Anuj Patel","Gideon Alao","Sunil Trakru"] },
+  { team:"HRC B", date:"2027-01-27", ha:"Home", opponent:"HRC A", players:["Gideon Alao","Mustafa Kipergil","Sunil Trakru"] },
+  { team:"HRC B", date:"2027-02-09", ha:"Away", opponent:"Cheshunt A", players:["Anuj Patel","Rai Liiv","Sunil Trakru"] },
+  { team:"HRC B", date:"2027-02-17", ha:"Home", opponent:"Ellenborough A", players:["Gideon Alao","Mustafa Kipergil","Abdul Olagboyega"] },
+  { team:"HRC B", date:"2027-03-17", ha:"Home", opponent:"Kidston", players:["Gideon Alao","Mustafa Kipergil","Abdul Olagboyega"] },
+  { team:"HRC B", date:"2027-04-14", ha:"Away", opponent:"Water Lane B", players:["Anuj Patel","Rai Liiv","Abdul Olagboyega"] },
   // HRC C (Division One) — player allocations from the captain's Division One
   // 2026-27 team sheet (first half only; 2027 fixtures to be decided nearer the time).
   { team:"HRC C", date:"2026-09-23", ha:"Home", opponent:"St. Andrews A", players:["Dudu Souleiman","Dave Cocks","Mike Roberts"] },
@@ -800,8 +804,16 @@ const cupRounds = [
     dates:{ "HRC A":"2026-11-11" },
     ties:{ "HRC A":{ ha:"Home", opponent:"Grundy Park A" } } },
   { date:"2026-12-14", cupType:"Finals" },
-  { date:"2027-01-04", cupType:"Handicap" },
-  { date:"2027-02-01", cupType:"Handicap" },
+  { date:"2027-01-04", cupType:"Handicap",
+    lineups:{ "HRC B":["Gideon Alao","Mustafa Kipergil","Abdul Olagboyega"] },
+    dates:{ "HRC B":"2027-01-06" },
+    ties:{ "HRC B":{ ha:"Home", opponent:"Water Lane D" } } },
+  // The draw hasn't settled which St. Andrews side HRC B face, so the tie names
+  // the club outright to keep the hall, the 7.30 start and the map pin.
+  { date:"2027-02-01", cupType:"Handicap",
+    lineups:{ "HRC B":["Anuj Patel","Rai Liiv","Sunil Trakru"] },
+    dates:{ "HRC B":"2027-02-04" },
+    ties:{ "HRC B":{ ha:"Away", opponent:"St. Andrews A or B", club:"St. Andrews" } } },
   { date:"2027-02-22", cupType:"Handicap" },
   { date:"2027-04-05", cupType:"Handicap" },
   { date:"2027-04-19", cupType:"Finals" },
@@ -988,9 +1000,11 @@ function cupLineups(round){
 }
 
 // Where a cup tie is played, and when it starts — the same rule as a league
-// fixture: whoever is at home supplies the hall and the start time.
+// fixture: whoever is at home supplies the hall and the start time. A draw that
+// hasn't settled which of a club's teams you face ("St. Andrews A or B") names
+// no single team, so a tie can carry `club` to say whose hall it is anyway.
 function tieVenue(tie){
-  const home = tie.ha === 'Home' ? 'HRC' : clubOf(tie.opponent);
+  const home = tie.club || (tie.ha === 'Home' ? 'HRC' : clubOf(tie.opponent));
   return venues[home] || null;
 }
 
