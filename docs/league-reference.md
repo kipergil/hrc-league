@@ -101,6 +101,14 @@ and its calendar entry becomes timed and located rather than all-day. The venue
 follows the same rule as a league fixture: `ha:"Home"` means Bushby Hall,
 otherwise the opponent's club supplies the hall and the start time.
 
+A draw that hasn't settled which of a club's sides you face names no single
+team, so `clubOf()` has nothing to resolve. Add `club` to say whose hall it is
+anyway, and the pin and start time survive the uncertainty:
+
+```js
+ties:{ "HRC B":{ ha:"Away", opponent:"St. Andrews A or B", club:"St. Andrews" } },
+```
+
 Without a tie nothing changes: the round stays all-day and venue-less, because
 there is genuinely nowhere to point at yet.
 
@@ -163,7 +171,7 @@ Taken from the line-ups presently in the data.
 | Team | Players | Source |
 |---|---|---|
 | HRC A | Chris Wade, Derek Balding, Kai Drake, Neil Skull, Paul Jones, Sandy Nash | team availability grid, first half only, plus the captain's later changes |
-| HRC B | Abdul Olagboyega, Anuj Patel, Gideon Alao, Mustafa Kipergil, Rai Liiv, Sunil Trakru | allocation sheet rev. 10 Sep 2026, first half only |
+| HRC B | Abdul Olagboyega, Anuj Patel, Gideon Alao, Mustafa Kipergil, Rai Liiv, Sunil Trakru | allocation sheet rev. 10 Sep 2026 (first half) + schedule of 8 Dec 2026 (second half) — the only team allocated for the whole season |
 | HRC C | Dave Cocks, Dudu Souleiman, Faith Frankel, Jackie Turner, John Barnes, Mike Roberts | captain's Division One sheet, first half only |
 | HRC D | Cathy Parsons, Jake Skull, Jo Swain, Manuel Martin, Steve Hooker, Tony Martin, Yunus Totan | HL 26-27 Version 1, first half only, plus the captain's later changes |
 
@@ -214,6 +222,32 @@ squad change: 7 fixtures × 3 = 21 slots.
 The `Away` markers are not carried across — the data has no concept of
 unavailability, and in both revisions the player marked away was not selected
 for that fixture anyway, so nothing is lost.
+
+#### Its second-half sheet is an allocation; its first half is a record
+
+The 8 Dec 2026 workbook carries both halves, and they are different kinds of
+document. Tell them apart by the checksum:
+
+- The **second half** reconciles exactly. Every row names three, and the per-
+  player "Total league matches" row matches them name for name. Safe to apply
+  as it stands.
+- The **first half** does not. Its checksum says Anuj played 3 and Gideon 2,
+  but `P` appears against Anuj on 5 rows and Gideon on 4. Read with the
+  substitution notes in column L — "Rai played for Gideon", "Sunil playing for
+  Anuj who is away" — that section is a record of **who actually turned out**,
+  while the checksum is the allocation it departed from. So don't rewrite stored
+  first-half line-ups from its `P` marks.
+
+The design the checksums describe is 14 league fixtures × 3 = 42 slots, 7 per
+player. Stored data comes to 42, but **Gideon 8 and Rai 6**, not 7 each. The one
+row responsible is **30 Sep**, where the sheet's own note says Rai played for
+Gideon; applying that single substitution would make every player exactly 7.
+It is left alone deliberately, as a record of the night rather than the plan.
+
+Column L is worth reading on every revision — it is where cancellations and
+substitutions are recorded, and nothing else in the sheet hints at them. The
+2 Dec 2026 Kidston fixture is marked cancelled there, awaiting a reschedule,
+and is still stored as played.
 
 ### HRC A: a grid, not a list
 
@@ -320,7 +354,7 @@ Which matches the club sheet exactly.
 
 ### Confidence
 
-This formula reproduces **all 30** fixtures the club sheets and the league grids
+This formula reproduces **all 37** fixtures the club sheets and the league grids
 both cover, to the day:
 
 | Sheet | Fixtures | Notably |
@@ -329,11 +363,18 @@ both cover, to the day:
 | HRC D, first half | 8 | Thursday opener at St. Andrews B, Tuesday at Cheshunt D |
 | HRC C, first half | 8 | Monday at Grundy Park B, Thursday at Ellenborough B |
 | HRC A, first half | 7 | Tuesday at Cheshunt A |
+| HRC B, second half | 7 | Monday at Grundy Park A, Tuesday at Cheshunt A |
 
-Four sheets, in four different formats, written by different people, none of
+Five sheets, in several different formats, written by different people, none of
 whom worked from this formula — and every date agrees. The non-Wednesday ones carry the most weight:
 each is an away fixture landing on that opponent's own home night, which is the
 formula's least obvious consequence.
+
+**Two cup ties corroborate it too.** HRC B's second-half sheet gives confirmed
+nights for two Handicap rounds, and both land on the host's own home night:
+Wed 6 Jan at home, and Thu 4 Feb away at St. Andrews, whose home night is
+Thursday. The grids give cup rounds no night at all, so that agreement comes
+from the club's side alone.
 
 The sheets' one remaining row, HRC D's Water Lane C fixture, had no league
 counterpart at all and turned out to be an error — see §7.
@@ -578,7 +619,9 @@ Line-ups still to come:
 
 - **Second halves for all four teams.** HRC C's sheet notes that 2027 fixtures
   are "to be decided nearer the time", so expect those sheets late.
-- **Cup rounds** — three are assigned: 14 Sep (HRC C and HRC D); 12 Oct (HRC A
-  and HRC B, both on the confirmed night of Wed 14 Oct, plus HRC D); and 9 Nov
-  (HRC A, Wed 11 Nov at home to Grundy Park A — the only round so far with a
-  known draw). The other six are unassigned.
+- **Cup rounds** — five are assigned: 14 Sep (HRC C and HRC D); 12 Oct (HRC A
+  and HRC B, both on the confirmed night of Wed 14 Oct, plus HRC D); 9 Nov
+  (HRC A, Wed 11 Nov at home to Grundy Park A); 4 Jan (HRC B, Wed 6 Jan at home
+  to Water Lane D); and 1 Feb (HRC B, Thu 4 Feb away at St. Andrews, side yet
+  to be drawn). The other four are unassigned, and HRC B's sheet marks all of
+  them venue-TBC.
