@@ -718,14 +718,18 @@ const matches = [
   // Rearranged from Wed 21 Oct away, and now played at home. Same three named.
   { team:"HRC A", date:"2026-11-25", ha:"Home", opponent:"Kidston", players:["Neil Skull","Sandy Nash","Paul Jones"] },
   { team:"HRC A", date:"2026-12-08", ha:"Away", opponent:"Cheshunt A", players:["Derek Balding","Neil Skull","Chris Wade"] },
-  // Second half — no line-ups published yet.
-  { team:"HRC A", date:"2027-01-15", ha:"Away", opponent:"Ellenborough A" },
-  { team:"HRC A", date:"2027-01-27", ha:"Away", opponent:"HRC B" },
-  { team:"HRC A", date:"2027-02-10", ha:"Home", opponent:"Kidston" },
-  { team:"HRC A", date:"2027-02-17", ha:"Away", opponent:"Water Lane B" },
-  { team:"HRC A", date:"2027-03-03", ha:"Home", opponent:"Water Lane A" },
-  { team:"HRC A", date:"2027-03-08", ha:"Away", opponent:"Grundy Park A" },
-  { team:"HRC A", date:"2027-04-14", ha:"Home", opponent:"Cheshunt A" },
+  // Second half — from the team's own schedule of 14 Dec 2026, with the
+  // captain's correction to 3 Mar applied. Its dates and home/away agree with
+  // the league's to the day. Three rows are still short of a full three: the
+  // sheet simply has no more names against them yet.
+  { team:"HRC A", date:"2027-01-15", ha:"Away", opponent:"Ellenborough A", players:["Neil Skull","Paul Jones"] },
+  { team:"HRC A", date:"2027-01-27", ha:"Away", opponent:"HRC B", players:["Sandy Nash","Derek Balding","Paul Jones"] },
+  { team:"HRC A", date:"2027-02-10", ha:"Home", opponent:"Kidston", players:["Sandy Nash","Derek Balding","Chris Wade"] },
+  { team:"HRC A", date:"2027-02-17", ha:"Away", opponent:"Water Lane B", players:["Neil Skull"] },
+  // Derek Balding, not Neil Skull, per the captain.
+  { team:"HRC A", date:"2027-03-03", ha:"Home", opponent:"Water Lane A", players:["Derek Balding","Paul Jones","Chris Wade"] },
+  { team:"HRC A", date:"2027-03-08", ha:"Away", opponent:"Grundy Park A", players:["Sandy Nash","Derek Balding","Neil Skull"] },
+  { team:"HRC A", date:"2027-04-14", ha:"Home", opponent:"Cheshunt A", players:["Sandy Nash","Paul Jones","Chris Wade"] },
   // HRC B — player allocations from the club's First Half 2026/27 allocation
   // sheet, revised 10 Sep 2026 — the later revision, which names three per
   // fixture like every other team's.
@@ -804,11 +808,15 @@ const cupRounds = [
     dates:{ "HRC A":"2026-11-11" },
     ties:{ "HRC A":{ ha:"Home", opponent:"Grundy Park A" } } },
   { date:"2026-12-14", cupType:"Finals" },
+  // HRC A and HRC B each have their own tie this round, both at home to a Water
+  // Lane D side on the same night — confirmed by the captain, not a duplicate.
   { date:"2027-01-04", cupType:"Handicap",
     // Rai Liiv comes in for Abdul Olagboyega, per the captain.
-    lineups:{ "HRC B":["Gideon Alao","Mustafa Kipergil","Rai Liiv"] },
-    dates:{ "HRC B":"2027-01-06" },
-    ties:{ "HRC B":{ ha:"Home", opponent:"Water Lane D" } } },
+    lineups:{ "HRC A":["Neil Skull","Chris Wade"],
+              "HRC B":["Gideon Alao","Mustafa Kipergil","Rai Liiv"] },
+    dates:{ "HRC A":"2027-01-06", "HRC B":"2027-01-06" },
+    ties:{ "HRC A":{ ha:"Home", opponent:"Water Lane D" },
+           "HRC B":{ ha:"Home", opponent:"Water Lane D" } } },
   // The draw hasn't settled which St. Andrews side HRC B face, so the tie names
   // the club outright to keep the hall, the 7.30 start and the map pin.
   { date:"2027-02-01", cupType:"Handicap",
