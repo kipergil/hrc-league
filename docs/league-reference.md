@@ -38,6 +38,14 @@ changes — the date and opponent are already correct.
 - **Omit `players` entirely** when no line-up is published. Don't use `[]` — an
   empty array reads as "a line-up was published naming nobody", and the fixture
   would then be hidden from every player filter.
+- **A partial line-up is fine, and says so on the page.** Every fixture and cup
+  tie is played three a side (`TEAM_SIZE`), so a `players` list shorter than
+  that gets a dashed `+n needed` chip at the end of its row — `gapChip()`, used
+  by both the league and cup branches of `renderMonths()`. Store what the sheet
+  actually names rather than padding or withholding it: the gap then reads at a
+  glance, including in print, where the dash is what survives the black-and-white
+  forcing. A fixture with no `players` key at all is untouched by this; it keeps
+  the existing "Line-up not announced yet" note.
 
 ### Cup rounds
 
@@ -170,7 +178,7 @@ Taken from the line-ups presently in the data.
 
 | Team | Players | Source |
 |---|---|---|
-| HRC A | Chris Wade, Derek Balding, Kai Drake, Neil Skull, Paul Jones, Sandy Nash | team availability grid, first half only, plus the captain's later changes |
+| HRC A | Chris Wade, Derek Balding, Kai Drake, Neil Skull, Paul Jones, Sandy Nash | team availability grid (first half) + the team's schedule of 14 Dec 2026 (second half), plus the captain's later changes |
 | HRC B | Abdul Olagboyega, Anuj Patel, Gideon Alao, Mustafa Kipergil, Rai Liiv, Sunil Trakru | allocation sheet rev. 10 Sep 2026 (first half) + schedule of 8 Dec 2026 (second half) — the only team allocated for the whole season |
 | HRC C | Dave Cocks, Dudu Souleiman, Faith Frankel, Jackie Turner, John Barnes, Mike Roberts | captain's Division One sheet, first half only |
 | HRC D | Cathy Parsons, Jake Skull, Jo Swain, Manuel Martin, Steve Hooker, Tony Martin, Yunus Totan | HL 26-27 Version 1, first half only, plus the captain's later changes |
@@ -186,6 +194,9 @@ every registered player by team. Two things to know when reading it:
   and Mustafa Kipergil are registered HRC C but appear in HRC B's line-ups; Faith
   Frankel is registered HRC D but plays HRC C; Jake Skull is registered HRC C but
   plays HRC D. Take the surname from the page, the team from the line-up sheet.
+  A player can also appear for two teams in the same season: **John Barnes**
+  plays HRC C in the league but was named for HRC A's 6 Jan Handicap Cup tie, so
+  he shows in both teams' player filters. That is correct, not a duplicate.
 - **It is not exhaustive, and it lags.** Kai Drake's surname came from HRC A's
   own grid and Tony Martin's from the club direct, before either appeared on the
   page, and Abdul Olagboyega's (HRC B, added 10 Sep 2026) likewise — he is not
@@ -354,7 +365,7 @@ Which matches the club sheet exactly.
 
 ### Confidence
 
-This formula reproduces **all 37** fixtures the club sheets and the league grids
+This formula reproduces **all 44** fixtures the club sheets and the league grids
 both cover, to the day:
 
 | Sheet | Fixtures | Notably |
@@ -364,8 +375,9 @@ both cover, to the day:
 | HRC C, first half | 8 | Monday at Grundy Park B, Thursday at Ellenborough B |
 | HRC A, first half | 7 | Tuesday at Cheshunt A |
 | HRC B, second half | 7 | Monday at Grundy Park A, Tuesday at Cheshunt A |
+| HRC A, second half | 7 | Friday at Ellenborough A, Monday at Grundy Park A |
 
-Five sheets, in several different formats, written by different people, none of
+Six sheets, in several different formats, written by different people, none of
 whom worked from this formula — and every date agrees. The non-Wednesday ones carry the most weight:
 each is an away fixture landing on that opponent's own home night, which is the
 formula's least obvious consequence.
@@ -374,7 +386,9 @@ formula's least obvious consequence.
 nights for two Handicap rounds, and both land on the host's own home night:
 Wed 6 Jan at home, and Thu 4 Feb away at St. Andrews, whose home night is
 Thursday. The grids give cup rounds no night at all, so that agreement comes
-from the club's side alone.
+from the club's side alone. HRC A's second-half sheet independently puts its own
+6 Jan tie on the Wednesday, and flags the 1 Feb round **"Not Wednesday"** — which
+is exactly what HRC B's Thursday at St. Andrews implies.
 
 The sheets' one remaining row, HRC D's Water Lane C fixture, had no league
 counterpart at all and turned out to be an error — see §7.
@@ -543,8 +557,15 @@ Week 1 begins Monday 14 September 2026; every week runs Monday to Sunday.
 Cup weeks are league-wide and stored once in `cupRounds`, dated on the Monday —
 the grids give cup rounds no specific night. Where a night is later confirmed
 for a team, record it in that round's `dates` map; the 12 Oct Divisional round
-carries Wed 14 Oct for both HRC A and HRC B, and the 9 Nov round Wed 11 Nov
-for HRC A.
+carries Wed 14 Oct for both HRC A and HRC B, the 9 Nov round Wed 11 Nov for
+HRC A, and the 4 Jan Handicap round Wed 6 Jan for both HRC A and HRC B.
+
+Two teams can hold **separate ties in the same round**, each with its own entry
+in `lineups`, `dates` and `ties`. The 4 Jan round is the first such case: HRC A
+and HRC B are both at home to a Water Lane D side on Wed 6 Jan. In a single-team
+view each gets a full league-style row — opponent, home/away, start time and map
+pin. In the all-teams view the round stays one all-day row listing both sides,
+because the venue and start time only resolve when one tie is in scope.
 
 ### HRC bye weeks
 
@@ -617,11 +638,18 @@ matches the league source.
 
 Line-ups still to come:
 
-- **Second halves for all four teams.** HRC C's sheet notes that 2027 fixtures
-  are "to be decided nearer the time", so expect those sheets late.
+- **Second halves for HRC C and HRC D.** HRC C's sheet notes that 2027 fixtures
+  are "to be decided nearer the time", so expect those sheets late. HRC A and
+  HRC B are now allocated for the whole season.
+- **Two short HRC A rows.** The 14 Dec sheet names fewer than three players
+  against 15 Jan (two) and 17 Feb (one). They are stored as they stand — the
+  page renders however many names there are — so these need topping up when the
+  captain fills them. The 6 Jan cup tie was short too until John Barnes was
+  named for it.
 - **Cup rounds** — five are assigned: 14 Sep (HRC C and HRC D); 12 Oct (HRC A
   and HRC B, both on the confirmed night of Wed 14 Oct, plus HRC D); 9 Nov
-  (HRC A, Wed 11 Nov at home to Grundy Park A); 4 Jan (HRC B, Wed 6 Jan at home
-  to Water Lane D); and 1 Feb (HRC B, Thu 4 Feb away at St. Andrews, side yet
-  to be drawn). The other four are unassigned, and HRC B's sheet marks all of
-  them venue-TBC.
+  (HRC A, Wed 11 Nov at home to Grundy Park A); 4 Jan (**both** HRC A and HRC B,
+  each at home to a Water Lane D side on Wed 6 Jan — separate ties, confirmed by
+  the captain, not a duplicated row); and 1 Feb (HRC B, Thu 4 Feb away at
+  St. Andrews, side yet to be drawn). The other four are unassigned, and HRC B's
+  sheet marks all of them venue-TBC.
