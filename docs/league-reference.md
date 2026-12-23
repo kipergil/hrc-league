@@ -38,6 +38,14 @@ changes — the date and opponent are already correct.
 - **Omit `players` entirely** when no line-up is published. Don't use `[]` — an
   empty array reads as "a line-up was published naming nobody", and the fixture
   would then be hidden from every player filter.
+- **A partial line-up is fine, and says so on the page.** Every fixture and cup
+  tie is played three a side (`TEAM_SIZE`), so a `players` list shorter than
+  that gets a dashed `+n needed` chip at the end of its row — `gapChip()`, used
+  by both the league and cup branches of `renderMonths()`. Store what the sheet
+  actually names rather than padding or withholding it: the gap then reads at a
+  glance, including in print, where the dash is what survives the black-and-white
+  forcing. A fixture with no `players` key at all is untouched by this; it keeps
+  the existing "Line-up not announced yet" note.
 
 ### Cup rounds
 

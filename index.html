@@ -447,6 +447,15 @@
     border-color:var(--court);
     color:var(--white);
   }
+  /* A place in a line-up that nobody has been named for yet. Drawn as an empty
+     dashed outline — it reads as a vacant slot, and stays out of the way of the
+     gold cup badge and the orange next-up marker. */
+  .player-chip.missing{
+    background:transparent;
+    border:1px dashed var(--muted);
+    color:var(--muted);
+    font-weight:600;
+  }
   .agenda-row.highlight{background:var(--cream);border-radius:10px;margin:0 -8px;padding:14px 8px;}
   .agenda-row.dim{opacity:0.4;}
 
@@ -636,6 +645,8 @@
       padding:0.8mm 2.5mm;
     }
     .player-chip.me{border-width:1.6pt;font-weight:800;}
+    /* print forces every chip to black, so the dash is what still marks a gap */
+    .player-chip.missing{border-style:dashed;}
   }
 </style>
 </head>
@@ -1455,6 +1466,20 @@ function formatDate(iso){
   return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 }
 
+// Every fixture and cup tie in this league is played three a side.
+const TEAM_SIZE = 3;
+
+// A line-up with fewer than three names means the sheet hasn't been filled in,
+// not that the team is playing short. Say so where the gap is — at the end of
+// the chip row — so it reads at a glance instead of having to be counted.
+function gapChip(players){
+  const missing = TEAM_SIZE - players.length;
+  if(missing < 1) return '';
+  const label = `${missing} more player${missing === 1 ? '' : 's'} still to be named`;
+  return `<span class="player-chip missing" title="${attr(label)}"` +
+    ` aria-label="${attr(label)}">+${missing} needed</span>`;
+}
+
 function render(){
   // A saved player may not belong to the team now in view — drop the filter then.
   if(selectedPlayer && !availablePlayers().includes(selectedPlayer)){
@@ -1554,7 +1579,7 @@ function renderMonths(){
             const chips = m.players
               .map(p => `<span class="player-chip${p === selectedPlayer ? ' me' : ''}">${p}</span>`)
               .join('');
-            playersHtml = `<div class="agenda-playerlist">${chips}</div>`;
+            playersHtml = `<div class="agenda-playerlist">${chips}${gapChip(m.players)}</div>`;
           } else if(selectedPlayer){
             noteHtml = `<span class="agenda-note">Line-up not announced yet</span>`;
           }
@@ -1612,7 +1637,7 @@ function renderMonths(){
                 : [l.team, night, draw];
               const labelText = parts.filter(Boolean).join(' · ');
               const label = labelText ? `<span class="players-label">${labelText}</span>` : '';
-              return `<div class="agenda-playerlist">${label}${chips}</div>`;
+              return `<div class="agenda-playerlist">${label}${chips}${gapChip(l.players)}</div>`;
             }).join('');
           }
         }
