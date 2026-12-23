@@ -186,6 +186,9 @@ every registered player by team. Two things to know when reading it:
   and Mustafa Kipergil are registered HRC C but appear in HRC B's line-ups; Faith
   Frankel is registered HRC D but plays HRC C; Jake Skull is registered HRC C but
   plays HRC D. Take the surname from the page, the team from the line-up sheet.
+  A player can also appear for two teams in the same season: **John Barnes**
+  plays HRC C in the league but was named for HRC A's 6 Jan Handicap Cup tie, so
+  he shows in both teams' player filters. That is correct, not a duplicate.
 - **It is not exhaustive, and it lags.** Kai Drake's surname came from HRC A's
   own grid and Tony Martin's from the club direct, before either appeared on the
   page, and Abdul Olagboyega's (HRC B, added 10 Sep 2026) likewise — he is not
@@ -630,10 +633,11 @@ Line-ups still to come:
 - **Second halves for HRC C and HRC D.** HRC C's sheet notes that 2027 fixtures
   are "to be decided nearer the time", so expect those sheets late. HRC A and
   HRC B are now allocated for the whole season.
-- **Three short HRC A rows.** The 14 Dec sheet names fewer than three players
-  against 15 Jan (two), 17 Feb (one) and the 6 Jan cup tie (two). They are
-  stored as they stand — the page renders however many names there are — so
-  these need topping up when the captain fills them.
+- **Two short HRC A rows.** The 14 Dec sheet names fewer than three players
+  against 15 Jan (two) and 17 Feb (one). They are stored as they stand — the
+  page renders however many names there are — so these need topping up when the
+  captain fills them. The 6 Jan cup tie was short too until John Barnes was
+  named for it.
 - **Cup rounds** — five are assigned: 14 Sep (HRC C and HRC D); 12 Oct (HRC A
   and HRC B, both on the confirmed night of Wed 14 Oct, plus HRC D); 9 Nov
   (HRC A, Wed 11 Nov at home to Grundy Park A); 4 Jan (**both** HRC A and HRC B,
